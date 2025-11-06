@@ -1,0 +1,265 @@
+html {
+    scroll-behavior: smooth;
+}
+
+header { 
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+} 
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+    color: black;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a,
+nav ul li .dropbtn {
+    text-decoration: none;
+    font-size: 18px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: block;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    background-color: aquamarine;
+    color: black;
+}
+
+nav ul li a:hover,
+nav ul li .dropbtn:hover {
+    background-color: blueviolet;
+    color: white;
+    transform: scale(1.05);
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    z-index: 20;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dropdown-content a:hover {
+    background-color: aquamarine;
+    color: blueviolet;
+}
+
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+main { 
+    z-index: 0; 
+    width: 90%;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+} 
+
+main img {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+    height: auto; 
+}
+
+#hero {
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.342), rgba(0, 0, 0, 0.342)), 
+        url("")
+            no-repeat center bottom / cover;
+    color: rgb(0, 0, 0);
+}
+
+.container {
+    width: 90%;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+}
+
+#hero .info h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+#hero .info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+#hero .info p {
+    font-size: 1.2rem;
+    max-width: 50%;
+}
+#hero .info a{
+    text-decoration: none;
+    display: inline-block;
+    background-color: aquamarine;
+    border-radius: 4px;
+    font-size: 1.8rem;
+    padding: 0.5em 2em;
+    margin-top: 2rem;
+    color: blueviolet; 
+}
+
+p {
+    background-color: rgb(255, 255, 255);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+
+aside {
+    width: 200px;
+    padding: 15px;
+    margin: 1px;
+    float: right;
+}
+.kartite-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; 
+    padding: 20px;
+}
+
+.kartite {
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+    transition: 0.3s;
+    width: 300px;
+    padding: 2px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.kartite:hover {
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+.kartite img {
+    width: 100%;
+    height: auto;
+}
+
+.kartite p {
+    padding: 1px;
+}
+
+.kartite li {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.kartite li a {
+    text-decoration: none;
+    font-size: 18px;
+    color: black;
+    padding: 10px 30px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.kartite li a:hover {
+    background-color: aquamarine;
+    color: blueviolet;
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+    transform: scale(1.05);
+}
+
+
+body.light {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+body.light header {
+  background-color: #ffffff;
+}
+
+body.light nav ul li a,
+body.light .dropbtn,
+body.light main a,
+body.light .kartite {
+  background-color: transparent;
+  color: #000000;
+}
+
+body.light .dropdown-content {
+  background-color: #f9f9f9;
+}
+
+body.dark {
+  background-color: #121212;
+  color: #f0f0f0;
+}
+
+body.dark header {
+  background-color: #1e1e1e;
+}
+
+body.dark nav ul li a,
+body.dark .dropbtn,
+body.dark main a,
+body.dark .kartite {
+  background-color: transparent;
+  color: #f0f0f0;
+}
+
+body.dark nav ul li a:hover,
+body.dark .dropbtn:hover,
+body.dark main a:hover,
+body.dark .kartite:hover {
+  background-color: #333333;
+  color: aquamarine;
+}
+
+body.dark .dropdown-content {
+  background-color: #333;
+}
+body.dark .dropdown-content a:hover {
+  background-color: #555;
+}
