@@ -48,54 +48,10 @@ window.addEventListener('click', (e) => {
   }
 });
 
-function applyTheme(theme) {
-  const body = document.body;
-  body.classList.remove("light", "dark");
-
-  if (theme === "system") {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    body.classList.add(prefersDark ? "dark" : "light");
-  } else {
-    body.classList.add(theme);
-  }
-}
-
-function setTheme(theme) {
-  localStorage.setItem("theme", theme);
-  applyTheme(theme);
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("theme") || "system";
-  applyTheme(savedTheme);
-
-  document.body.addEventListener("click", (e) => {
-    if (e.target.matches("[data-theme]")) {
-      e.preventDefault();
-      const theme = e.target.getAttribute("data-theme");
-      setTheme(theme);
-    }
-  });
-});
-
-const searchInput = document.getElementById("searchInput");
-
-if (searchInput) {
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase();
-    const cards = document.querySelectorAll(".kartite");
-
-    cards.forEach(card => {
-      const text = card.textContent.toLowerCase();
-      card.style.display = text.includes(query) ? "flex" : "none";
-    });
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   const wrapper = document.getElementById("kartiteWrapper");
   const createBtn = document.getElementById("createCardBtn");
-
+  const searchInput = document.getElementById("searchInput");
 
   let kartites = JSON.parse(localStorage.getItem("kartites")) || [];
 
@@ -162,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchInput.addEventListener("input", (e) => {
     const term = e.target.value.toLowerCase();
     const kartiteDivs = wrapper.querySelectorAll(".kartite");
     kartiteDivs.forEach(div => {
@@ -173,3 +129,82 @@ document.addEventListener("DOMContentLoaded", () => {
 
   raditKartites();
 });
+
+const API_URL = 'https://api.kanye.rest/';
+const getQuoteBtn = document.getElementById('getQuoteBtn');
+const errorMessage = document.getElementById('errorMessage');
+const historyList = document.getElementById('historyList');
+const kartiteWrapper = document.getElementById('kartiteWrapper');
+const searchInput = document.getElementById('searchInput');
+
+let lastQuote = '';
+
+if (getQuoteBtn) {
+  getQuoteBtn.addEventListener('click', fetchQuote);
+}
+
+async function fetchQuote() {
+  errorMessage.textContent = '';
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error('Neizdevās iegūt datus no API.');
+    const data = await response.json();
+
+    if (!data.quote) throw new Error('Dati nav pieejami.');
+
+    lastQuote = data.quote;
+    createKanyeCard(data.quote);
+    saveToHistory(data.quote);
+  } catch (error) {
+    errorMessage.textContent = error.message;
+  }
+}
+
+function createKanyeCard(quote) {
+  const card = document.createElement('div');
+  card.classList.add('kartite');
+  card.innerHTML = `
+    <img src="src/images/kanye.jpg" alt="Kanye">
+    <h4><b>Kanye</b></h4>
+    <p>“${quote}”</p>
+    <div class="actions">
+      <button class="delete-quote-btn">Dzēst</button>
+      <a href="#" class="learn-more-btn" data-modal="modal1"></a>
+    </div>
+  `;
+
+  card.querySelector('.delete-quote-btn').addEventListener('click', () => {
+    if (confirm('Vai tiešām dzēst šo citātu?')) {
+      card.remove();
+    }
+  });
+
+  kartiteWrapper.appendChild(card);
+}
+
+function saveToHistory(quote) {
+  let history = JSON.parse(localStorage.getItem('kanyeHistory')) || [];
+  history.unshift(quote);
+  if (history.length > 5) history.pop();
+  localStorage.setItem('kanyeHistory', JSON.stringify(history));
+  showHistory();
+}
+
+function showHistory() {
+  const history = JSON.parse(localStorage.getItem('kanyeHistory')) || [];
+  if (historyList)
+    historyList.innerHTML = history.map(q => `<li>“${q}”</li>`).join('');
+}
+
+function filterQuotes() {
+  const filter = searchInput.value.toLowerCase();
+  const cards = document.querySelectorAll('.kartite-wrapper .kartite');
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(filter) ? 'flex' : 'none';
+  });
+}
+
+if (searchInput) {
+  searchInput.addEventListener('input', filterQuotes);
+}

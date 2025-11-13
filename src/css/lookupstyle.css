@@ -556,3 +556,8 @@ body.dark .sidebar ul li a:hover {
   background-color: #333333;
   color: aquamarine;
 }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

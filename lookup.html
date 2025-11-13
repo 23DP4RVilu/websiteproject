@@ -58,15 +58,19 @@
       </p>
     </div>
 
-    <div id="second">
-      <h2>Second part</h2>
-      <button id="createCardBtn">Izveidot</button>
-      <input type="text" id="searchInput" placeholder="type">
-    
-      <div class="kartite-wrapper" id="kartiteWrapper">
+    <div id="second"></div>
+      <h2>Kanye Citāti</h2>
+      <div class="actions">
+        <button id="getQuoteBtn">Iegūt citātu</button>
+        <button id="createCardBtn">Izveidot kartīti</button>
+        <input type="text" id="searchInput" placeholder="Filtrēt pēc teksta...">
+      </div>      
 
-      </div>
+      <p id="errorMessage" class="error"></p>
+
+      <div class="kartite-wrapper" id="kartiteWrapper"></div>
     </div>
+
 
       <div class="kartite-wrapper">
         <div class="kartite">
@@ -128,7 +132,6 @@
       <p>Kanye west</p>
     </div>
   </div>
-
   <script src="src/js/navbar.js"></script>
   <script src="src/js/main.js"></script>
 </body>
